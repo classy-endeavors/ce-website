@@ -5,6 +5,7 @@ const Sitemap = () => {
     "Main Pages": [
       { name: "Home", url: "https://ce-website-new.vercel.app" },
       { name: "About Us", url: "https://ce-website-new.vercel.app/about-us" },
+      { name: "College Partners", url: "https://ce-website-new.vercel.app/college-partners" },
     ],
     Services: [
       { name: "Artificial Intelligence", url: "https://ce-website-new.vercel.app/services/artificial-intelligence" },

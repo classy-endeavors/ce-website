@@ -36,6 +36,7 @@ const Navbar = ({ className }: { className?: string }) => {
       <div className="hidden md:flex items-center space-x-6">
         <Menu setActive={setActive}>
           <HoveredLink href="/about-us">About Us</HoveredLink>
+          <HoveredLink href="/college-partners">College Partners</HoveredLink>
           <MenuItem setActive={setActive} active={active} item="Products">
             <div className="text-sm grid grid-cols-1 md:grid-cols-2 gap-10 p-4">
                <ProductItem
@@ -98,6 +99,7 @@ const Navbar = ({ className }: { className?: string }) => {
         <div className="absolute top-14 left-0 w-full max-h-fit bg-white dark:bg-black border-t border-gray-200 dark:border-gray-800 shadow-md md:hidden rounded-lg">
           <div className="flex flex-col items-start p-4 space-y-4">
             <HoveredLink href="/about-us">About Us</HoveredLink>
+            <HoveredLink href="/college-partners">College Partners</HoveredLink>
 
             <div className="w-full">
               <button
