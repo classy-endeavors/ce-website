@@ -15,7 +15,7 @@ const Blog = ({blogLink = "https://blog.classyendeavors.com/feed"}: {blogLink: s
   useEffect(() => {
     const fetchPosts = async () => {
       const data = await getMediumPosts(blogLink);
-      setPosts(data.slice(0, 3));
+      setPosts((data ?? []).slice(0, 3));
     };
 
     fetchPosts();
