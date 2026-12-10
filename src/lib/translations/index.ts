@@ -264,6 +264,7 @@ export const translations = {
 
     // Legal section
     legal: "Legal",
+    collegePartners: "College Partners",
     privacyPolicy: "Privacy Policy",
     termsOfService: "Terms of Service",
     aboutInnovation: "Innovation",
@@ -618,6 +619,7 @@ export const translations = {
 
     // Legal section
     legal: "Légal",
+    collegePartners: "Partenaires Universitaires",
     privacyPolicy: "Politique de Confidentialité",
     termsOfService: "Conditions d'Utilisation",
     aboutInnovation: "Innovation",
@@ -972,6 +974,7 @@ export const translations = {
 
     // Legal section
     legal: "Juridisch",
+    collegePartners: "Hogeschoolpartners",
     privacyPolicy: "Privacybeleid",
     termsOfService: "Servicevoorwaarden",
     aboutInnovation: "Innovatie",
@@ -1323,6 +1326,7 @@ export const translations = {
 
     // Legal section
     legal: "Legal",
+    collegePartners: "Socios Universitarios",
     privacyPolicy: "Política de Privacidad",
     termsOfService: "Términos del Servicio",
     aboutInnovation: "Innovación",
@@ -1675,6 +1679,7 @@ export const translations = {
 
     // Legal section
     legal: "Legal",
+    collegePartners: "Hochschulpartner",
     privacyPolicy: "Política de Privacidad",
     termsOfService: "Términos de Servicio",
     aboutInnovation: "Innovation",
