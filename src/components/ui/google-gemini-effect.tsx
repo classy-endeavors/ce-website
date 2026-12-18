@@ -25,15 +25,15 @@ const GoogleGeminiEffect = ({
   return (
     <div className={cn("relative z-10 sticky top-80", className)}>
       <CircularBackground />
-      <div className="mb-6 text-2xl sm:text-3xl md:text-4xl lg:text-5xl leading-tight font-extrabold">
-        <div className="flex items-center justify-center gap-2 sm:gap-4">
+      <h1 className="mb-6 text-2xl sm:text-3xl md:text-4xl lg:text-5xl leading-tight font-extrabold">
+        <span className="flex items-center justify-center gap-2 sm:gap-4">
           <span className="whitespace-nowrap">{t("weBuild")} </span>
-          <div className="flex justify-center">
+          <span className="flex justify-center">
             <FlipWords words={words} className="font-bold" />
-          </div>
+          </span>
           <span className="whitespace-nowrap">{t("software")}</span>
-        </div>
-      </div>
+        </span>
+      </h1>
       <p className="text-sm md:text-base font-normal text-center text-muted-foreground mt-4 max-w-xl mx-auto">
         {description || t("heroDescription")}
       </p>

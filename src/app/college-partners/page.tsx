@@ -1,6 +1,7 @@
 import React from "react";
-import { Metadata } from "next";
 import { Hero } from "@/components/Common/ServicesHero";
+import { PageJsonLd } from "@/components/seo/PageJsonLd";
+import { buildPageMetadata } from "@/lib/seo-metadata";
 import FAQ from "@/components/Common/FAQ/FAQ";
 import SyllabusVsIndustry from "./components/SyllabusVsIndustry";
 import Offerings from "./components/Offerings";
@@ -21,41 +22,31 @@ import { collegePartnerFaqs } from "./data";
  *   https://images.unsplash.com/photo-1475721027785-f74eccf877e2
  */
 
-export const metadata: Metadata = {
-  title: "College Partners | Host Industry Webinars & Seminars",
-  description:
-    "Partner with Classy Endeavors to host webinars, seminars, and workshops that bridge the gap between outdated college syllabi and modern industry practice.",
-  keywords: [
-    "college partners",
-    "campus webinars",
-    "student seminars",
-    "industry workshops",
-    "career readiness",
-    "college affiliation",
-    "Classy Endeavors",
-  ],
-  openGraph: {
-    title: "College Partners | Classy Endeavors",
-    description:
-      "Affiliate with us to host webinars and seminars that prepare students for how modern industry actually works.",
-    images: [
-      {
-        url: "/images/college-partners/hero-seminar.jpg",
-        width: 1920,
-        height: 1080,
-        alt: "Audience at an industry seminar hosted for college students",
-      },
-    ],
-  },
-};
+const title = "College Partners | Host Industry Webinars & Seminars";
+const description =
+  "Partner with Classy Endeavors to host webinars, seminars, and workshops that bridge the gap between outdated college syllabi and modern industry practice.";
+
+export const metadata = buildPageMetadata({
+  title,
+  description,
+  path: "/college-partners",
+});
+
+const crumbs = [
+  { name: "Home", path: "/" },
+  { name: "College Partners", path: "/college-partners" },
+];
 
 const CollegePartnersPage = () => {
   return (
     <>
+      <PageJsonLd path="/college-partners" name={title} crumbs={crumbs} faqs={collegePartnerFaqs} />
       <Hero
         title="Bridge the syllabus gap. Prepare students for industry."
         subtitle="Colleges teach an outdated syllabus. Modern industry works very differently. Affiliate with Classy Endeavors to host webinars, seminars, and workshops that give your students real-world skills."
         cta="Book a Session"
+        ctaHref="#contact"
+        crumbs={crumbs}
         backgroundImage="/images/college-partners/hero-seminar.jpg"
       />
       <SyllabusVsIndustry />

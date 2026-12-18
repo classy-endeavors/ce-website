@@ -1,6 +1,7 @@
 import React from "react";
-import { Metadata } from "next";
 import { Hero } from "@/components/Common/ServicesHero";
+import { PageJsonLd } from "@/components/seo/PageJsonLd";
+import { buildPageMetadata } from "@/lib/seo-metadata";
 import Tools from "./components/Tools";
 import DesignProcess from "./components/DesignProcess";
 import ContactUs from "@/components/ContactUs";
@@ -13,24 +14,28 @@ import ProductsOffered from "./components/ProductsOffered";
 import Blog from "@/components/Common/Blog";
 import { uiuxFaqs } from "@/components/Common/FAQ/faqData";
 import { uiuxTestimonials } from "@/components/ContactUs/testimonialsData";
-export const metadata: Metadata = {
-  title: "Services - UI/UX Design",
-  keywords: [
-    "UI/UX Design",
-    "User Experience",
-    "User Interface",
-    "Web Design",
-    "Mobile App Design",
-    "Design Services",
-  ],
-  description:
-    "Explore our UI/UX design services that enhance user experience and interface design for web and mobile applications. We create intuitive, user-friendly designs that drive engagement and satisfaction.",
-};
+const title = "Product UI and UX Design Services | Classy Endeavors";
+const description =
+  "Classy Endeavors designs product interfaces and user flows for web and mobile apps, so people can finish tasks without getting lost or dropping off.";
+
+export const metadata = buildPageMetadata({
+  title,
+  description,
+  path: "/services/ui-ux",
+});
+
+const crumbs = [
+  { name: "Home", path: "/" },
+  { name: "UI/UX Design", path: "/services/ui-ux" },
+];
 
 const UIUXPage = () => {
   return (
     <>
+      <PageJsonLd path="/services/ui-ux" name={title} crumbs={crumbs} faqs={uiuxFaqs} />
       <Hero
+        crumbs={crumbs}
+        ctaHref="#contact"
         title="Transform Ideas into Exceptional Digital Experiences"
         subtitle="At Classy Endeavors, we craft user experiences that delight, engage,
 and convert. Our UI/UX design services blend creativity, functionality, and

@@ -22,18 +22,19 @@ export const FlipWords = ({
   }, [words.length, duration]);
 
   return (
-    <div className={cn("relativ overflow-hidden", className)}>
+    <span className={cn("relativ overflow-hidden", className)}>
       <AnimatePresence mode="wait">
-        <motion.div
+        <motion.span
           key={index}
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           exit={{ opacity: 0, y: -20 }}
           transition={{ duration: 0.4 }}
+          className="inline-block"
         >
           {words[index]}
-        </motion.div>
+        </motion.span>
       </AnimatePresence>
-    </div>
+    </span>
   );
 };

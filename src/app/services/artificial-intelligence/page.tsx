@@ -1,6 +1,7 @@
 import React from "react";
-import { Metadata } from "next";
 import { Hero } from "@/components/Common/ServicesHero";
+import { PageJsonLd } from "@/components/seo/PageJsonLd";
+import { buildPageMetadata } from "@/lib/seo-metadata";
 import { aiServices } from "@/components/Common/ServiceFeatures/serviceFeaturesData";
 import ServiceFeatures from "@/components/Common/ServiceFeatures";
 import FAQ from "@/components/Common/FAQ/FAQ";
@@ -14,23 +15,28 @@ import { Process } from "./components/Process";
 import Steps from "../../../components/Common/Steps/Steps";
 import { aiSteps } from "@/components/Common/Steps/stepsData";
 
-export const metadata: Metadata = {
-  title: "Services - Artificial Intelligence",
-  keywords: [
-    "Artificial Intelligence",
-    "AI Services",
-    "Machine Learning",
-    "Deep Learning",
-    "AI Solutions",
-  ],
-  description:
-    "Explore our cutting-edge Artificial Intelligence services, including machine learning, deep learning, and AI solutions tailored to your business needs.",
-};
+const title = "Artificial Intelligence Services | Classy Endeavors";
+const description =
+  "Classy Endeavors builds AI systems, from machine learning models to workflow automation, so teams can decide faster and spend less time on repetitive work.";
+
+export const metadata = buildPageMetadata({
+  title,
+  description,
+  path: "/services/artificial-intelligence",
+});
+
+const crumbs = [
+  { name: "Home", path: "/" },
+  { name: "Artificial Intelligence", path: "/services/artificial-intelligence" },
+];
 
 const ArtificialIntelligence = () => {
   return (
     <>
+      <PageJsonLd path="/services/artificial-intelligence" name={title} crumbs={crumbs} faqs={aiFaqs} />
       <Hero
+        crumbs={crumbs}
+        ctaHref="#contact"
         title="Boost Your Business with Agentic AI"
         subtitle="Harness the transformative power of Artificial Intelligence to optimize workflows, personalize user experiences, and automate operations. At Classy Endeavors, we design and deliver custom AI solutions that make businesses smarter, faster, and more scalable."
         backgroundImage="/images/services/AIBackground.svg"
