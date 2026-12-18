@@ -182,7 +182,9 @@ const PrivacyPolicyPage = () => {
                 The Site may use cookies, local storage (for example, to
                 remember theme preferences), and third-party scripts for
                 analytics and site functionality. Our Site currently loads
-                third-party Hoox scripts that may collect usage data.
+                third-party Hoox scripts that may collect usage data. When
+                configured, it also loads Google Analytics and Microsoft
+                Clarity for page measurement, heatmaps, and session recordings.
               </p>
               <p>
                 You can control cookies through your browser settings. Disabling

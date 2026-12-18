@@ -7,6 +7,7 @@ import Navbar from "@/components/Common/Navbar";
 import { Metadata } from "next";
 import { getSiteUrl } from "@/lib/site-url";
 import { SITE_NAME } from "@/lib/seo-metadata";
+import { GoogleAnalytics, MicrosoftClarity } from "@/components/seo/tags";
 
 export const metadata: Metadata = {
   metadataBase: new URL(getSiteUrl()),
@@ -33,6 +34,8 @@ export default function RootLayout({
       </head>
 
       <body className={`${poppins.variable}`}>
+        <GoogleAnalytics />
+        <MicrosoftClarity />
         <Providers>
           <Navbar />
           <main id="main">{children}</main>
