@@ -1,7 +1,8 @@
 import React from "react";
 
-import { Metadata } from "next";
 import { Hero } from "@/components/Common/ServicesHero";
+import { PageJsonLd } from "@/components/seo/PageJsonLd";
+import { buildPageMetadata } from "@/lib/seo-metadata";
 import Banner from "@/components/Common/Banner";
 import SystemServices from "./components/Statistics";
 import Industries from "./components/Industries";
@@ -10,27 +11,27 @@ import Statistics from "./components/Statistics";
 import SupportServices from "./components/SupportServices";
 import ServiceContactForm from "@/components/Common/ServiceContactForm";
 
-export const metadata: Metadata = {
-  title: "Services - Support And Maintenance",
-  keywords: [
-    "support",
-    "maintenance",
-    "IT services",
-    "technical support",
-    "system maintenance",
-    "application support",
-    "software maintenance",
-    "service plans",
-    "business continuity",
-  ],
-  description:
-    "Comprehensive support and maintenance services to ensure your IT systems and applications run smoothly and efficiently.",
-};
+const title = "Software Support and Maintenance | Classy Endeavors";
+const description =
+  "Classy Endeavors maintains live software with monitoring, fixes, and planned upgrades so applications stay available after the original launch team moves on.";
+
+export const metadata = buildPageMetadata({
+  title,
+  description,
+  path: "/services/support-and-maintenance",
+});
+
+const crumbs = [
+  { name: "Home", path: "/" },
+  { name: "Support and Maintenance", path: "/services/support-and-maintenance" },
+];
 
 const SupportAndMaintenance = () => {
   return (
     <>
+      <PageJsonLd path="/services/support-and-maintenance" name={title} crumbs={crumbs} />
       <Hero
+        crumbs={crumbs}
         title="Software Care Solutions"
         subtitle="At Classy Endeavors, we understand that consistent system performance, secure frameworks, and reliable uptime are essential for business growth. Our software support and maintenance services are designed to optimize your systems and keep operations running seamlessly."
         backgroundImage="/images/services/SupportBackground.svg"

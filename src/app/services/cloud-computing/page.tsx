@@ -1,6 +1,7 @@
 import React from "react";
-import { Metadata } from "next";
 import { Hero } from "@/components/Common/ServicesHero";
+import { PageJsonLd } from "@/components/seo/PageJsonLd";
+import { buildPageMetadata } from "@/lib/seo-metadata";
 import Brands from "@/app/(home)/components/Brands";
 import FAQ from "@/components/Common/FAQ/FAQ";
 import { cloudFaqs } from "@/components/Common/FAQ/faqData";
@@ -17,24 +18,28 @@ import { HowWeDeliver } from "./HowWeDeliver/HowWeDeliver";
 import CloudDepModels from "./CloudDepModels/CloudDepModels";
 import { cloudBrandsData } from "@/app/(home)/components/Brands/data";
 
-export const metadata: Metadata = {
-  title: "Services - Cloud Computing",
-  keywords: [
-    "Cloud Computing",
-    "Cloud Services",
-    "Cloud Solutions",
-    "AWS",
-    "Azure",
-    "Google Cloud",
-  ],
-  description:
-    "Explore our comprehensive Cloud Computing services, including cloud infrastructure, migration, and management solutions tailored to your business needs.",
-};
+const title = "Cloud Computing, Migration, and Ops | Classy Endeavors";
+const description =
+  "Classy Endeavors plans cloud migrations and runs infrastructure on AWS, Azure, and Google Cloud so applications stay available as demand grows.";
+
+export const metadata = buildPageMetadata({
+  title,
+  description,
+  path: "/services/cloud-computing",
+});
+
+const crumbs = [
+  { name: "Home", path: "/" },
+  { name: "Cloud Computing", path: "/services/cloud-computing" },
+];
 const CloudComputing = () => {
 
   return (
     <>
+      <PageJsonLd path="/services/cloud-computing" name={title} crumbs={crumbs} faqs={cloudFaqs} />
       <Hero
+        crumbs={crumbs}
+        ctaHref="#contact"
         title="Scalable, Secure, and Smarter Cloud Solutions for Your Business"
         subtitle="At Classy Endeavors, we help businesses harness the full power of the cloud. From 
 optimizing legacy systems to building cloud-native apps, our tailored cloud computing 

@@ -39,6 +39,53 @@ export const uiuxServices: ServicesFeatures[] = [
   },
 ];
 
+export const softwareDevelopmentServices: ServicesFeatures[] = [
+  {
+    title: "Custom web and mobile applications",
+    description:
+      "We design and build the application around the job your users already do, whether that is a customer-facing product or an internal tool for your own team.",
+  },
+  {
+    title: "Enterprise platforms",
+    description:
+      "Larger builds connect permissions, reporting, and the systems a department already relies on, so one product can serve more than a single workflow.",
+  },
+  {
+    title: "Integrations",
+    description:
+      "Payments, sign-in, and third-party APIs are part of the build. The first release can talk to the tools your operations already use.",
+  },
+  {
+    title: "Release and handover",
+    description:
+      "You get a deployed product and the source, with a clear path for the team that will keep it running after launch.",
+  },
+];
+
+export const mvpServices: ServicesFeatures[] = [
+  {
+    title: "Scope the first release",
+    description:
+      "We cut the idea down to a workflow a real user can finish, so the first build tests the offer instead of a full product.",
+  },
+  {
+    title: "Prototype the flow",
+    description:
+      "Clickable screens show the navigation and the main task before a sprint is spent on the wrong path.",
+    image: "/images/services/mvp/wireframing and prototyping.svg",
+  },
+  {
+    title: "Build a product people can try",
+    description:
+      "The MVP includes the accounts, data, and payments the offer needs so someone outside the team can actually use it.",
+  },
+  {
+    title: "Decide the next slice from use",
+    description:
+      "After launch, what people do with the product decides the next piece of work, instead of the original pitch.",
+  },
+];
+
 export const aiServices: ServicesFeatures[] = [
   {
     title: "AI Expertise Across Industries",

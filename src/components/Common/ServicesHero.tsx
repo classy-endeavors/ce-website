@@ -5,13 +5,15 @@ import React from "react";
 import { cn } from "@/lib/utils";
 import { Button } from "../ui/button";
 import { ExternalLink } from "lucide-react";
-import { useRouter } from "next/navigation";
+import Link from "next/link";
 
 type HeroProps = {
   title: string;
   titleStyles?: string;
   subtitle: string;
   cta?: string;
+  ctaHref?: string;
+  crumbs?: { name: string; path: string }[];
   backgroundImage: string;
   services?: {
     label: string;
@@ -25,11 +27,12 @@ export const Hero = ({
   titleStyles,
   subtitle,
   cta,
+  ctaHref = "/#contact",
+  crumbs,
   backgroundImage,
   services,
   section
 }: HeroProps) => {
-  const router = useRouter()
   return (
     <section
       id="home"
@@ -52,14 +55,29 @@ export const Hero = ({
             <div
               className="mx-auto max-w-[900px] text-white"
             >
-              <motion.h2
-                initial={{ opacity: 0, y: 10 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.7, delay: 0.2 }}
+              {crumbs && crumbs.length > 0 && (
+                <nav aria-label="Breadcrumb" className="mb-6">
+                  <ol className="flex flex-wrap items-center gap-2 text-sm text-white/80">
+                    {crumbs.map((crumb, index) => (
+                      <li key={crumb.path} className="flex items-center gap-2">
+                        {index > 0 && <span aria-hidden="true">/</span>}
+                        {index === crumbs.length - 1 ? (
+                          <span className="text-white">{crumb.name}</span>
+                        ) : (
+                          <Link href={crumb.path} className="hover:text-white">
+                            {crumb.name}
+                          </Link>
+                        )}
+                      </li>
+                    ))}
+                  </ol>
+                </nav>
+              )}
+              <h1
                 className={cn("mb-6 max-w-2xl text-3xl leading-tight font-semibold md:text-4xl", titleStyles)}
               >
                 {title}
-              </motion.h2>
+              </h1>
 
               <motion.p
                 initial={{ opacity: 0, y: 20 }}
@@ -69,11 +87,11 @@ export const Hero = ({
               >
                 {subtitle}
               </motion.p>
-              <Button className="bg-background hover:bg-background rounded-full text-foreground p-6 cursor-pointer" onClick={() => router.push("#contact")}
-              >{cta || 'Get Started'}
-                <span>
+              <Button asChild className="bg-background hover:bg-background rounded-full text-foreground p-6 cursor-pointer">
+                <Link href={ctaHref}>
+                  {cta || "Get Started"}
                   <ExternalLink className="size-4" />
-                </span>
+                </Link>
               </Button>
               <div className="mt-8">
                 {services?.map((item, index) => {

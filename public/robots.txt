@@ -1,9 +1,0 @@
-# *
-User-agent: *
-Allow: /
-
-# Host
-Host: http://classyendeavors.com
-
-# Sitemaps
-Sitemap: http://classyendeavors.com/sitemap.xml

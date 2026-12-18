@@ -119,10 +119,10 @@ export const TypewriterEffectSmooth = ({
   });
   const renderWords = () => {
     return (
-      <div>
+      <span>
         {wordsArray.map((word, idx) => {
           return (
-            <div key={`word-${idx}`} className="inline-block">
+            <span key={`word-${idx}`} className="inline-block">
               {word.text.map((char, index) => (
                 <span
                   key={`char-${index}`}
@@ -132,16 +132,16 @@ export const TypewriterEffectSmooth = ({
                 </span>
               ))}
               &nbsp;
-            </div>
+            </span>
           );
         })}
-      </div>
+      </span>
     );
   };
 
   return (
-    <div className={cn("flex space-x-1", className)}>
-      <motion.div
+    <span className={cn("inline-flex space-x-1", className)}>
+      <motion.span
         className="overflow-hidden pb-2"
         initial={{
           width: "0%",
@@ -155,15 +155,15 @@ export const TypewriterEffectSmooth = ({
           delay: 1,
         }}
       >
-        <div
+        <span
           className="font-bold"
           style={{
             whiteSpace: "nowrap",
           }}
         >
           {renderWords()}{" "}
-        </div>{" "}
-      </motion.div>
+        </span>{" "}
+      </motion.span>
       <motion.span
         initial={{
           opacity: 0,
@@ -182,6 +182,6 @@ export const TypewriterEffectSmooth = ({
           cursorClassName
         )}
       ></motion.span>
-    </div>
+    </span>
   );
 };

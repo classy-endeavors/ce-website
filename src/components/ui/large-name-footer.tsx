@@ -110,6 +110,9 @@ export const Footer = () => {
                     {t("termsOfService")}
                   </Link>
                 </li>
+                <li>
+                  <Link href="/sitemap.xml">{t("sitemap")}</Link>
+                </li>
               </ul>
             </div>
           </div>

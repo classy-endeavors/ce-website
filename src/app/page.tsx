@@ -1,6 +1,5 @@
 import ScrollUp from "@/components/Common/ScrollUp";
 import ContactUs from "@/components/ContactUs";
-import { Metadata } from "next";
 import Hero from "./(home)/components/Hero";
 import Brands from "./(home)/components/Brands";
 import Services from "./(home)/components/Services";
@@ -10,15 +9,20 @@ import Statistics from "./(home)/components/Statistics";
 import Innovations from "./(home)/components/Innovations";
 import Blog from "@/components/Common/Blog";
 import brandsData from "./(home)/components/Brands/data";
+import { JsonLd } from "@/components/seo/JsonLd";
+import { homeJsonLdGraph } from "@/lib/seo-jsonld";
+import { buildPageMetadata } from "@/lib/seo-metadata";
 
-export const metadata: Metadata = {
-  title: "Classy Endeavours",
-  description: "Classy Endeavours is an IT company leading in SaaS innovation. We create cutting-edge, scalable software solutions that transform business operations, fueling success in the digital era.",
-};
+const title = "Custom Software and Cloud Services | Classy Endeavors";
+const description =
+  "Classy Endeavors designs SaaS products, cloud platforms, and AI software that help companies launch faster and run daily operations with less manual work.";
+
+export const metadata = buildPageMetadata({ title, description, path: "/" });
 
 export default function Home() {
   return (
     <>
+      <JsonLd data={homeJsonLdGraph(title)} />
       <ScrollUp />
       <Hero />
       <Brands brands={brandsData} />

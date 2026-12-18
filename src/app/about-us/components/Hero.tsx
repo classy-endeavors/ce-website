@@ -20,13 +20,22 @@ const Hero = () => {
     }
   ];
   return (
-    <div className="h-screen bg-linear-to-br from-[#000] to-[#1A2428] text-white flex flex-col items-center justify-center p-8 overflow-hidden">
+    <div className="relative h-screen bg-linear-to-br from-[#000] to-[#1A2428] text-white flex flex-col items-center justify-center p-8 overflow-hidden">
+      <nav aria-label="Breadcrumb" className="absolute top-28 left-0 right-0 z-20 px-8">
+        <ol className="mx-auto flex max-w-6xl items-center gap-2 text-sm text-white/80">
+          <li>
+            <Link href="/" className="hover:text-white">Home</Link>
+          </li>
+          <li aria-hidden="true">/</li>
+          <li className="text-white">About Us</li>
+        </ol>
+      </nav>
       <div className="w-full max-w-6xl space-y-12 relative z-10">
         <div className="flex flex-col items-center text-center space-y-8">
           <div className="flex items-center justify-center flex-col ">
-            <h2 className="text-2xl sm:text-3xl md:text-4xl lg:text-6xl font-bold flex gap-2">
+            <h1 className="text-2xl sm:text-3xl md:text-4xl lg:text-6xl font-bold flex gap-2">
               {t("aboutDrivenBy")} {" "} <TypewriterEffectSmooth words={words1} />
-            </h2>
+            </h1>
             <h2 className="text-2xl sm:text-3xl md:text-4xl lg:text-6xl font-bold flex gap-2">
               {t("aboutDefinedBy")} {" "} {<TypewriterEffectSmooth words={words2} />}
             </h2> 

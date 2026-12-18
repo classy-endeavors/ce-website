@@ -1,24 +1,29 @@
-import { Metadata } from "next";
 import Link from "next/link";
 import Breadcrumb from "@/components/Common/Breadcrumb";
+import { PageJsonLd } from "@/components/seo/PageJsonLd";
+import { buildPageMetadata } from "@/lib/seo-metadata";
 
-export const metadata: Metadata = {
-  title: "Privacy Policy | Classy Endeavors",
-  description:
-    "Learn how Classy Endeavors collects, uses, and protects personal information submitted through our website contact forms and related services.",
-  keywords: [
-    "Classy Endeavors",
-    "Privacy Policy",
-    "data protection",
-    "contact form privacy",
-  ],
-};
+const title = "Privacy Policy for Website Data | Classy Endeavors";
+const description =
+  "Learn how Classy Endeavors collects, uses, and protects personal information submitted through our website contact forms and related services.";
+
+export const metadata = buildPageMetadata({
+  title,
+  description,
+  path: "/privacy-policy",
+});
+
+const crumbs = [
+  { name: "Home", path: "/" },
+  { name: "Privacy Policy", path: "/privacy-policy" },
+];
 
 const lastUpdated = "November 2, 2026";
 
 const PrivacyPolicyPage = () => {
   return (
     <>
+      <PageJsonLd path="/privacy-policy" name={title} crumbs={crumbs} />
       <Breadcrumb
         pageName="Privacy Policy"
         description="How Classy Endeavors handles personal information collected through our website."

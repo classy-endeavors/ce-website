@@ -1,24 +1,29 @@
-import { Metadata } from "next";
 import Link from "next/link";
 import Breadcrumb from "@/components/Common/Breadcrumb";
+import { PageJsonLd } from "@/components/seo/PageJsonLd";
+import { buildPageMetadata } from "@/lib/seo-metadata";
 
-export const metadata: Metadata = {
-  title: "Terms of Service | Classy Endeavors",
-  description:
-    "Terms of Service for the Classy Endeavors website, including acceptable use, inquiries, and limitations of liability.",
-  keywords: [
-    "Classy Endeavors",
-    "Terms of Service",
-    "website terms",
-    "IT services",
-  ],
-};
+const title = "Terms of Service for This Website | Classy Endeavors";
+const description =
+  "These terms explain how you may use the Classy Endeavors website, what an inquiry covers, and the limits of liability for information published here.";
+
+export const metadata = buildPageMetadata({
+  title,
+  description,
+  path: "/tos",
+});
+
+const crumbs = [
+  { name: "Home", path: "/" },
+  { name: "Terms of Service", path: "/tos" },
+];
 
 const lastUpdated = "November 2, 2026";
 
 const TermsOfServicePage = () => {
   return (
     <>
+      <PageJsonLd path="/tos" name={title} crumbs={crumbs} />
       <Breadcrumb
         pageName="Terms of Service"
         description="The terms that govern your use of the Classy Endeavors website."
