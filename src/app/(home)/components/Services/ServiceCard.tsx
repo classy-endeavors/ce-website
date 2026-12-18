@@ -128,7 +128,7 @@ const ServiceCard = () => {
 
             <div className="mt-24 flex justify-between items-center">
               <Link 
-                href="/about-us" 
+                href={service.href ?? "/about-us"} 
                 className="z-10 font-medium touch-manipulation"
                 onClick={(e) => e.stopPropagation()} 
               >

@@ -72,6 +72,13 @@ export const translations = {
     scalableEcommerce: "Scalable E-Commerce",
     cldComputing: "Cloud Computing",
     supportMaintenance: "Support & Maintenance",
+    classyConnect: "Classy Connect",
+    askTechnologyFuture: "Ask About Technology and the Future",
+    digitalShortFree: "1h and 3h Digital Sessions, Free",
+    digitalLongPaid: "5h and Full-Day Digital, Paid",
+    physicalOnCampus: "Physical Sessions on Campus",
+    bookASession: "Book a Session with the Team",
+    connectOnDiscord: "Connect with Us on Discord",
 
     // UI/UX Design Items
     intuitiveInterfaces: "Intuitive & Human-Centered Interfaces",
@@ -427,6 +434,13 @@ export const translations = {
     scalableEcommerce: "E-Commerce Évolutif",
     cldComputing: "Cloud Computing",
     supportMaintenance: "Support et Maintenance",
+    classyConnect: "Classy Connect",
+    askTechnologyFuture: "Questions sur la technologie et l'avenir",
+    digitalShortFree: "Sessions digitales de 1h et 3h, gratuites",
+    digitalLongPaid: "Sessions digitales de 5h et journée, payantes",
+    physicalOnCampus: "Sessions physiques sur le campus",
+    bookASession: "Réservez une session avec l'équipe",
+    connectOnDiscord: "Connexion sur Discord",
 
     // UI/UX Design Items
     intuitiveInterfaces: "Interfaces Intuitives et Centrées sur l'Humain",
@@ -785,6 +799,13 @@ export const translations = {
     scalableEcommerce: "Schaalbare E-Commerce",
     cldComputing: "Cloud Computing",
     supportMaintenance: "Support & Onderhoud",
+    classyConnect: "Classy Connect",
+    askTechnologyFuture: "Vragen over technologie en de toekomst",
+    digitalShortFree: "Digitale sessies van 1 en 3 uur, gratis",
+    digitalLongPaid: "Digitale sessies van 5 uur en een dag, betaald",
+    physicalOnCampus: "Fysieke sessies op de campus",
+    bookASession: "Boek een sessie met het team",
+    connectOnDiscord: "Verbinden via Discord",
 
     // UI/UX Design Items
     intuitiveInterfaces: "Intuïtieve & Mensgerichte Interfaces",
@@ -1139,6 +1160,13 @@ export const translations = {
     scalableEcommerce: "E-Commerce Escalable",
     cldComputing: "Computación en la Nube",
     supportMaintenance: "Soporte y Mantenimiento",
+    classyConnect: "Classy Connect",
+    askTechnologyFuture: "Preguntas sobre tecnología y el futuro",
+    digitalShortFree: "Sesiones digitales de 1h y 3h, gratis",
+    digitalLongPaid: "Sesiones digitales de 5h y día completo, de pago",
+    physicalOnCampus: "Sesiones presenciales en el campus",
+    bookASession: "Reserva una sesión con el equipo",
+    connectOnDiscord: "Conexión por Discord",
 
     // UI/UX Design Items
     intuitiveInterfaces: "Interfaces Intuitivas y Centradas en el Usuario",
@@ -1491,6 +1519,13 @@ export const translations = {
     scalableEcommerce: "Skalierbarer E-Commerce",
     cldComputing: "Cloud Computing",
     supportMaintenance: "Support & Wartung",
+    classyConnect: "Classy Connect",
+    askTechnologyFuture: "Fragen zu Technologie und Zukunft",
+    digitalShortFree: "Digitale Sessions von 1 und 3 Stunden, kostenlos",
+    digitalLongPaid: "Digitale Sessions von 5 Stunden und einem Tag, kostenpflichtig",
+    physicalOnCampus: "Vor-Ort-Sessions auf dem Campus",
+    bookASession: "Session mit dem Team buchen",
+    connectOnDiscord: "Verbindung über Discord",
 
     // UI/UX Design Items
     intuitiveInterfaces: "Intuitive & Menschenzentrierte Interfaces",

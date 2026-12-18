@@ -58,7 +58,8 @@ export type Review = {
 export type Service = {
   icon: LucideIcon,
   title: string,
-  items: Item[]
+  items: Item[],
+  href?: string,
 }
 
 type Item = {
