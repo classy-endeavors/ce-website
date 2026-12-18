@@ -14,9 +14,8 @@ export default function HowItWorks() {
             <SectionTitle title="How It Works" className="mb-4" />
           </div>
           <p className="max-w-md text-muted-foreground">
-            From first conversation to a campus-ready session in four clear
-            steps. We handle content and delivery so your team can focus on
-            students.
+            Colleges reach Classy Connect, pick a length, and we connect on
+            Discord before the session.
           </p>
           <CustomButton title="Book a Session" link="#contact" />
         </div>

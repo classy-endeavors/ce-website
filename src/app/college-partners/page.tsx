@@ -22,9 +22,9 @@ import { collegePartnerFaqs } from "./data";
  *   https://images.unsplash.com/photo-1475721027785-f74eccf877e2
  */
 
-const title = "College Partners | Host Industry Webinars & Seminars";
+const title = "Classy Connect Sessions for Colleges | Classy Endeavors";
 const description =
-  "Partner with Classy Endeavors to host webinars, seminars, and workshops that bridge the gap between outdated college syllabi and modern industry practice.";
+  "Classy Connect is where college students ask the Classy Endeavors team about technology and the future. One-hour and three-hour digital sessions are free.";
 
 export const metadata = buildPageMetadata({
   title,
@@ -34,7 +34,7 @@ export const metadata = buildPageMetadata({
 
 const crumbs = [
   { name: "Home", path: "/" },
-  { name: "College Partners", path: "/college-partners" },
+  { name: "Classy Connect", path: "/college-partners" },
 ];
 
 const CollegePartnersPage = () => {
@@ -42,8 +42,8 @@ const CollegePartnersPage = () => {
     <>
       <PageJsonLd path="/college-partners" name={title} crumbs={crumbs} faqs={collegePartnerFaqs} />
       <Hero
-        title="Bridge the syllabus gap. Prepare students for industry."
-        subtitle="Colleges teach an outdated syllabus. Modern industry works very differently. Affiliate with Classy Endeavors to host webinars, seminars, and workshops that give your students real-world skills."
+        title="Classy Connect"
+        subtitle="A place where college students ask the Classy Endeavors team about technology and the future. Book a digital or on-campus session. One-hour and three-hour digital sessions are free."
         cta="Book a Session"
         ctaHref="#contact"
         crumbs={crumbs}
@@ -55,8 +55,8 @@ const CollegePartnersPage = () => {
       <HowItWorks />
       <FAQ
         faqs={collegePartnerFaqs}
-        bannerTitle="Ready to affiliate?"
-        bannerDesc="Book a discovery call and we will help you plan webinars or workshops that close the gap between campus learning and industry practice."
+        bannerTitle="Book a Classy Connect session"
+        bannerDesc="Tell us your college and the length you need. Digital sessions of 1 hour and 3 hours are free. We will connect with you on Discord."
         bannerCTA="Book a Session"
       />
       <InquiryForm />

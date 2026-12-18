@@ -1,62 +1,90 @@
 import { FaqData, Step, Testimonial } from "@/types";
 
+export const sessionModes = [
+  {
+    id: "digital",
+    label: "Digital",
+    summary: "Online. Students ask the team about technology and what comes next.",
+  },
+  {
+    id: "physical",
+    label: "Physical",
+    summary: "On your campus. The team visits the college in person.",
+  },
+] as const;
+
+export const sessionDurations = [
+  { id: "1h", label: "1 hour" },
+  { id: "3h", label: "3 hours" },
+  { id: "5h", label: "5 hours" },
+  { id: "full_day", label: "Full day" },
+] as const;
+
+export type SessionMode = (typeof sessionModes)[number]["id"];
+export type SessionDuration = (typeof sessionDurations)[number]["id"];
+
+export function sessionPrice(mode: string, duration: string): "free" | "paid" {
+  if (mode === "digital" && (duration === "1h" || duration === "3h")) return "free";
+  return "paid";
+}
+
 export const collegePartnerSteps: Step[] = [
   {
     number: "01",
-    title: "Tell us about your campus",
+    title: "Tell us who is coming",
     description:
-      "Share your college profile, student audience, and the skills gap you want to close. We tailor every session to your department and academic calendar.",
+      "A student group, faculty member, or placement cell shares the college name and what students want to ask.",
   },
   {
     number: "02",
-    title: "Pick a format that fits",
+    title: "Pick digital or physical",
     description:
-      "Choose a webinar, seminar, or hands-on workshop—virtual, on-campus, or hybrid. We align timing, duration, and depth with your goals.",
+      "Choose 1 hour, 3 hours, 5 hours, or a full day. Digital sessions of 1 hour and 3 hours are free. Everything else is paid.",
   },
   {
     number: "03",
-    title: "We prepare industry content",
+    title: "Connect on Discord",
     description:
-      "Our practitioners build agendas around real tools, workflows, and hiring expectations—not outdated textbook slides.",
+      "We send the booking to the Classy Endeavors team and connect you on Discord so questions and timing stay in one place.",
   },
   {
     number: "04",
-    title: "Host, engage, and follow up",
+    title: "Hold the session",
     description:
-      "We deliver the session, keep students engaged, and share takeaways so your placement cell and faculty can continue the momentum.",
+      "Students talk with the team about technology and the future. For paid lengths, we confirm the price before the date.",
   },
 ];
 
 export const collegePartnerFaqs: FaqData[] = [
   {
-    question: "Who is this program for?",
+    question: "What is Classy Connect?",
     answer:
-      "Engineering, computer science, IT, and related departments that want students exposed to modern industry practices beyond the academic syllabus. Placement cells and student clubs are welcome partners too.",
+      "Classy Connect is where college students ask the Classy Endeavors team about technology and the future. Colleges, clubs, and faculty can book a session for their students.",
   },
   {
-    question: "What formats do you offer?",
+    question: "Which sessions are free?",
     answer:
-      "We host webinars (remote, scalable), seminars (talk + Q&A), and workshops (hands-on labs). Sessions can run virtually, on campus, or in a hybrid setup based on your infrastructure and audience size.",
+      "Digital sessions of 1 hour and 3 hours are free. Digital sessions of 5 hours or a full day, and every physical session, are paid. Contact us for pricing on paid sessions.",
   },
   {
-    question: "How long is a typical session?",
+    question: "What is the difference between digital and physical?",
     answer:
-      "Webinars usually run 45–60 minutes. Seminars are 60–90 minutes. Workshops range from half-day intensives to multi-day bootcamps depending on the topic and student level.",
+      "Digital sessions happen online. Physical sessions happen on your campus. Both are offered for 1 hour, 3 hours, 5 hours, or a full day.",
   },
   {
-    question: "Do you customize topics for our syllabus?",
+    question: "How do we connect on Discord?",
     answer:
-      "Yes. We review your curriculum outline and map sessions to gaps—AI tooling, Git collaboration, cloud foundations, portfolios, and career readiness are common starting points, but we adapt to your goals.",
+      "Submit the booking form. The team receives the details on Discord and will connect your college there so you can coordinate the session.",
   },
   {
-    question: "Is there a cost to affiliate?",
+    question: "Who can book?",
     answer:
-      "Affiliation starts with a discovery conversation. Pricing depends on format, audience size, and whether sessions are one-off or part of a semester series. Share your needs in the inquiry form and we will propose options.",
+      "College students, student clubs, faculty, and placement cells. Tell us the college name and who we should contact.",
   },
   {
-    question: "Can faculty sit in or co-facilitate?",
+    question: "What can students ask?",
     answer:
-      "Absolutely. We encourage faculty and placement officers to join so campus teams can reinforce the learning after the session ends.",
+      "Technology and where it is heading: AI at work, how teams build software, cloud, portfolios, and careers. We shape the conversation around the questions your students bring.",
   },
 ];
 

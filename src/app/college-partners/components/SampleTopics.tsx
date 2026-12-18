@@ -28,8 +28,8 @@ export default function SampleTopics() {
         <SectionTitle title="Sample Topics" className="mb-4 max-w-md" />
       </div>
       <p className="mb-10 max-w-2xl text-muted-foreground">
-        Starter themes we commonly deliver. Every agenda can be customized to
-        your department, year of study, and placement goals.
+        Students can ask about technology and the future. These are starting
+        points. Bring the questions your batch actually has.
       </p>
 
       <ul className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">

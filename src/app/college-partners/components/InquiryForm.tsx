@@ -26,7 +26,12 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
-import { collegePartnerTestimonials } from "../data";
+import {
+  collegePartnerTestimonials,
+  sessionDurations,
+  sessionModes,
+  sessionPrice,
+} from "../data";
 
 const inquirySchema = z.object({
   collegeName: z.string().min(2, "College name is required"),
@@ -36,27 +41,12 @@ const inquirySchema = z.object({
     .string()
     .min(7, "Phone number is required")
     .regex(/^[+\d][\d\s()-]{6,}$/, "Enter a valid phone number"),
-  audienceSize: z.string().min(1, "Select an audience size"),
-  format: z.string().min(1, "Select a session format"),
-  message: z.string().min(10, "Please share a bit more detail (10+ characters)"),
+  mode: z.string().min(1, "Select digital or physical"),
+  duration: z.string().min(1, "Select a session length"),
+  message: z.string().min(10, "Tell us what students want to ask (10+ characters)"),
 });
 
 type InquiryValues = z.infer<typeof inquirySchema>;
-
-const audienceOptions = [
-  { value: "under_50", label: "Under 50 students" },
-  { value: "50_150", label: "50–150 students" },
-  { value: "150_300", label: "150–300 students" },
-  { value: "300_plus", label: "300+ students" },
-];
-
-const formatOptions = [
-  { value: "webinar", label: "Webinar" },
-  { value: "seminar", label: "Seminar" },
-  { value: "workshop", label: "Workshop" },
-  { value: "series", label: "Multi-session series" },
-  { value: "unsure", label: "Not sure yet" },
-];
 
 export default function InquiryForm() {
   const [currentIndex, setCurrentIndex] = useState(0);
@@ -69,11 +59,16 @@ export default function InquiryForm() {
       contactPerson: "",
       email: "",
       phone: "",
-      audienceSize: "",
-      format: "",
+      mode: "",
+      duration: "",
       message: "",
     },
   });
+
+  const selectedMode = form.watch("mode");
+  const selectedDuration = form.watch("duration");
+  const price =
+    selectedMode && selectedDuration ? sessionPrice(selectedMode, selectedDuration) : null;
 
   useEffect(() => {
     const interval = setInterval(() => {
@@ -84,44 +79,17 @@ export default function InquiryForm() {
 
   const onSubmit = async (data: InquiryValues) => {
     try {
-      const webhookURL = process.env.NEXT_PUBLIC_WEBHOOK_URL;
-
-      if (!webhookURL) {
-        toast.error("Inquiry endpoint is not configured. Please email us instead.");
-        return;
-      }
-
-      const audienceLabel =
-        audienceOptions.find((o) => o.value === data.audienceSize)?.label ??
-        data.audienceSize;
-      const formatLabel =
-        formatOptions.find((o) => o.value === data.format)?.label ?? data.format;
-
-      const formData = new FormData();
-      formData.append(
-        "content",
-        [
-          "**College Partners Inquiry**",
-          `College: ${data.collegeName}`,
-          `Contact: ${data.contactPerson}`,
-          `Email: ${data.email}`,
-          `Phone: ${data.phone}`,
-          `Audience size: ${audienceLabel}`,
-          `Format: ${formatLabel}`,
-          `Message: ${data.message}`,
-        ].join("\n")
-      );
-
-      const res = await fetch(webhookURL, {
+      const res = await fetch("/api/college-connect", {
         method: "POST",
-        body: formData,
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(data),
       });
 
       if (res.ok) {
-        toast.success("Thanks! We will reach out to schedule a session.");
+        toast.success("Booking received. The team has it on Discord and will connect with you there.");
         form.reset();
       } else {
-        toast.error("Something went wrong. Please try again later.");
+        toast.error("Something went wrong. Please try again or email info@classyendeavors.com.");
       }
     } catch {
       toast.error("Network error. Please try again or email info@classyendeavors.com.");
@@ -150,8 +118,8 @@ export default function InquiryForm() {
             <SectionTitle title="Book a Session" className="mb-4" />
           </div>
           <p className="mb-6 text-sm text-muted-foreground">
-            Tell us about your college and the session you have in mind. We
-            typically respond within one business day.
+            Colleges reach us here. Share who is booking and what students want
+            to ask. We send the details to the team on Discord.
           </p>
 
           <Form {...form}>
@@ -243,58 +211,58 @@ export default function InquiryForm() {
               <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
                 <FormField
                   control={form.control}
-                  name="audienceSize"
-                  render={({ field }) => (
-                    <FormItem>
-                      <FormLabel className="sr-only">Audience size</FormLabel>
-                      <Select
-                        onValueChange={field.onChange}
-                        value={field.value}
-                      >
-                        <FormControl>
-                          <SelectTrigger className="w-full rounded-none border-0 border-b border-b-muted-foreground shadow-none">
-                            <SelectValue placeholder="Audience size" />
-                          </SelectTrigger>
-                        </FormControl>
-                        <SelectContent>
-                          {audienceOptions.map((option) => (
-                            <SelectItem key={option.value} value={option.value}>
-                              {option.label}
-                            </SelectItem>
-                          ))}
-                        </SelectContent>
-                      </Select>
-                      <FormMessage />
-                    </FormItem>
-                  )}
-                />
-                <FormField
-                  control={form.control}
-                  name="format"
-                  render={({ field }) => (
-                    <FormItem>
-                      <FormLabel className="sr-only">Session format</FormLabel>
-                      <Select
-                        onValueChange={field.onChange}
-                        value={field.value}
-                      >
-                        <FormControl>
-                          <SelectTrigger className="w-full rounded-none border-0 border-b border-b-muted-foreground shadow-none">
-                            <SelectValue placeholder="Preferred format" />
-                          </SelectTrigger>
-                        </FormControl>
-                        <SelectContent>
-                          {formatOptions.map((option) => (
-                            <SelectItem key={option.value} value={option.value}>
-                              {option.label}
-                            </SelectItem>
-                          ))}
-                        </SelectContent>
-                      </Select>
-                      <FormMessage />
-                    </FormItem>
-                  )}
-                />
+                        name="mode"
+                        render={({ field }) => (
+                          <FormItem>
+                            <FormLabel className="sr-only">Digital or physical</FormLabel>
+                            <Select
+                              onValueChange={field.onChange}
+                              value={field.value}
+                            >
+                              <FormControl>
+                                <SelectTrigger className="w-full rounded-none border-0 border-b border-b-muted-foreground shadow-none">
+                                  <SelectValue placeholder="Digital or physical" />
+                                </SelectTrigger>
+                              </FormControl>
+                              <SelectContent>
+                                {sessionModes.map((option) => (
+                                  <SelectItem key={option.id} value={option.id}>
+                                    {option.label}
+                                  </SelectItem>
+                                ))}
+                              </SelectContent>
+                            </Select>
+                            <FormMessage />
+                          </FormItem>
+                        )}
+                      />
+                      <FormField
+                        control={form.control}
+                        name="duration"
+                        render={({ field }) => (
+                          <FormItem>
+                            <FormLabel className="sr-only">Session length</FormLabel>
+                            <Select
+                              onValueChange={field.onChange}
+                              value={field.value}
+                            >
+                              <FormControl>
+                                <SelectTrigger className="w-full rounded-none border-0 border-b border-b-muted-foreground shadow-none">
+                                  <SelectValue placeholder="Session length" />
+                                </SelectTrigger>
+                              </FormControl>
+                              <SelectContent>
+                                {sessionDurations.map((option) => (
+                                  <SelectItem key={option.id} value={option.id}>
+                                    {option.label}
+                                  </SelectItem>
+                                ))}
+                              </SelectContent>
+                            </Select>
+                            <FormMessage />
+                          </FormItem>
+                        )}
+                      />
               </div>
 
               <FormField
@@ -305,7 +273,7 @@ export default function InquiryForm() {
                     <FormLabel className="sr-only">Message</FormLabel>
                     <FormControl>
                       <Textarea
-                        placeholder="Tell us about your students, preferred dates, or topics"
+                        placeholder="What do students want to ask about technology and the future?"
                         className={inputClass}
                         rows={4}
                         {...field}
@@ -315,6 +283,14 @@ export default function InquiryForm() {
                   </FormItem>
                 )}
               />
+
+              {price && (
+                <p className="text-sm text-muted-foreground">
+                  {price === "free"
+                    ? "This digital session is free."
+                    : "This session is paid. We will contact you with pricing."}
+                </p>
+              )}
 
               <div className="flex flex-col justify-between gap-4 md:flex-row md:items-center">
                 <p className="text-xs text-muted-foreground">
@@ -333,11 +309,15 @@ export default function InquiryForm() {
                   className="w-fit cursor-pointer bg-primary px-6 text-white hover:bg-primary/80"
                   disabled={form.formState.isSubmitting}
                 >
-                  {form.formState.isSubmitting ? "Sending…" : "Submit inquiry"}
+                  {form.formState.isSubmitting ? "Sending…" : "Book a session"}
                 </Button>
               </div>
             </form>
           </Form>
+
+          <p className="mt-4 text-sm text-muted-foreground">
+            After you book, the team connects with you on Discord.
+          </p>
 
           <p className="mt-4 text-sm">
             Prefer email?{" "}

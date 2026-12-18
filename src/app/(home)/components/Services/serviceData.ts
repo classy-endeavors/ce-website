@@ -31,10 +31,28 @@ import {
   ClipboardList,
   Shield,
   ShoppingCart,
+  GraduationCap,
+  Clock,
+  Video,
+  MapPin,
+  Calendar,
 } from "lucide-react";
 
 // Service data with translation keys instead of hardcoded text
 export const getServices = (t: (key: string) => string): Service[] => [
+  {
+    icon: GraduationCap,
+    title: t("classyConnect"),
+    href: "/college-partners",
+    items: [
+      { icon: MessageCircle, desc: t("askTechnologyFuture") },
+      { icon: Video, desc: t("digitalShortFree") },
+      { icon: Clock, desc: t("digitalLongPaid") },
+      { icon: MapPin, desc: t("physicalOnCampus") },
+      { icon: Calendar, desc: t("bookASession") },
+      { icon: MessageCircle, desc: t("connectOnDiscord") },
+    ],
+  },
   {
     icon: PenTool,
     title: t("uiUxDesign"),
