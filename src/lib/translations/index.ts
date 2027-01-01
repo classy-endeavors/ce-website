@@ -72,7 +72,7 @@ export const translations = {
     scalableEcommerce: "Scalable E-Commerce",
     cldComputing: "Cloud Computing",
     supportMaintenance: "Support & Maintenance",
-    classyConnect: "Classy Connect",
+    collegePartners: "College Partners",
     askTechnologyFuture: "Ask About Technology and the Future",
     digitalShortFree: "1h and 3h Digital Sessions, Free",
     digitalLongPaid: "5h and Full-Day Digital, Paid",
@@ -271,7 +271,6 @@ export const translations = {
 
     // Legal section
     legal: "Legal",
-    collegePartners: "College Partners",
     privacyPolicy: "Privacy Policy",
     termsOfService: "Terms of Service",
     sitemap: "Sitemap",
@@ -434,7 +433,7 @@ export const translations = {
     scalableEcommerce: "E-Commerce Évolutif",
     cldComputing: "Cloud Computing",
     supportMaintenance: "Support et Maintenance",
-    classyConnect: "Classy Connect",
+    collegePartners: "College Partners",
     askTechnologyFuture: "Questions sur la technologie et l'avenir",
     digitalShortFree: "Sessions digitales de 1h et 3h, gratuites",
     digitalLongPaid: "Sessions digitales de 5h et journée, payantes",
@@ -634,7 +633,6 @@ export const translations = {
 
     // Legal section
     legal: "Légal",
-    collegePartners: "Partenaires Universitaires",
     privacyPolicy: "Politique de Confidentialité",
     termsOfService: "Conditions d'Utilisation",
     sitemap: "Plan du site",
@@ -799,7 +797,7 @@ export const translations = {
     scalableEcommerce: "Schaalbare E-Commerce",
     cldComputing: "Cloud Computing",
     supportMaintenance: "Support & Onderhoud",
-    classyConnect: "Classy Connect",
+    collegePartners: "College Partners",
     askTechnologyFuture: "Vragen over technologie en de toekomst",
     digitalShortFree: "Digitale sessies van 1 en 3 uur, gratis",
     digitalLongPaid: "Digitale sessies van 5 uur en een dag, betaald",
@@ -997,7 +995,6 @@ export const translations = {
 
     // Legal section
     legal: "Juridisch",
-    collegePartners: "Hogeschoolpartners",
     privacyPolicy: "Privacybeleid",
     termsOfService: "Servicevoorwaarden",
     sitemap: "Sitemap",
@@ -1160,7 +1157,7 @@ export const translations = {
     scalableEcommerce: "E-Commerce Escalable",
     cldComputing: "Computación en la Nube",
     supportMaintenance: "Soporte y Mantenimiento",
-    classyConnect: "Classy Connect",
+    collegePartners: "College Partners",
     askTechnologyFuture: "Preguntas sobre tecnología y el futuro",
     digitalShortFree: "Sesiones digitales de 1h y 3h, gratis",
     digitalLongPaid: "Sesiones digitales de 5h y día completo, de pago",
@@ -1357,7 +1354,6 @@ export const translations = {
 
     // Legal section
     legal: "Legal",
-    collegePartners: "Socios Universitarios",
     privacyPolicy: "Política de Privacidad",
     termsOfService: "Términos del Servicio",
     sitemap: "Mapa del sitio",
@@ -1519,7 +1515,7 @@ export const translations = {
     scalableEcommerce: "Skalierbarer E-Commerce",
     cldComputing: "Cloud Computing",
     supportMaintenance: "Support & Wartung",
-    classyConnect: "Classy Connect",
+    collegePartners: "College Partners",
     askTechnologyFuture: "Fragen zu Technologie und Zukunft",
     digitalShortFree: "Digitale Sessions von 1 und 3 Stunden, kostenlos",
     digitalLongPaid: "Digitale Sessions von 5 Stunden und einem Tag, kostenpflichtig",
@@ -1718,7 +1714,6 @@ export const translations = {
 
     // Legal section
     legal: "Legal",
-    collegePartners: "Hochschulpartner",
     privacyPolicy: "Política de Privacidad",
     termsOfService: "Términos de Servicio",
     sitemap: "Sitemap",

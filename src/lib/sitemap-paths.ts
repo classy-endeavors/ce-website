@@ -23,7 +23,7 @@ export type SitemapPublicPath = (typeof SITEMAP_PUBLIC_PATHS)[number];
 export const SITEMAP_LAST_MODIFIED: Record<SitemapPublicPath, string> = {
   "/": "2026-12-18T00:00:00Z",
   "/about-us": "2026-12-18T00:00:00Z",
-  "/college-partners": "2026-12-18T00:00:00Z",
+  "/college-partners": "2027-01-01T00:00:00Z",
   "/services/artificial-intelligence": "2026-12-18T00:00:00Z",
   "/services/cloud-computing": "2026-12-18T00:00:00Z",
   "/services/mvp-development": "2026-12-18T00:00:00Z",

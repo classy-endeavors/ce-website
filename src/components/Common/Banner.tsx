@@ -1,16 +1,24 @@
 "use client";
 import React from "react";
-import { motion } from "framer-motion";
+import { motion, useReducedMotion } from "framer-motion";
 import CustomButton from "./CustomButton";
 type BannerProps = {
   title: string;
   description: string;
   buttonText: string;
-}
-const Banner = ({ title, description }: BannerProps) => {
+  buttonLink?: string;
+};
+const Banner = ({
+  title,
+  description,
+  buttonText,
+  buttonLink = "mailto:info@classyendeavors.com",
+}: BannerProps) => {
+  const reduceMotion = useReducedMotion();
+
   return (
     <motion.div
-      initial="hidden"
+      initial={reduceMotion ? false : "hidden"}
       whileInView="visible"
       viewport={{ once: false }}
       className="relative z-10 container rounded-lg p-8 border border-primary/50 shadow-xs shadow-primary/50 overflow-hidden flex flex-col space-y-4 justify-between md:h-[400px] lg:h-[450px]"
@@ -21,7 +29,7 @@ const Banner = ({ title, description }: BannerProps) => {
       <p className="text-muted-foreground max-w-xl mx-auto mb-4 text-sm">
         {description}
       </p>
-      <CustomButton title="Contact Us" link="mailto:info@classyendeavors.com" />
+      <CustomButton title={buttonText} link={buttonLink} />
     </motion.div>
   );
 };

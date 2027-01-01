@@ -97,7 +97,7 @@ export const Footer = () => {
               <ul className="list-none space-y-2 text-sm">
                 <li>
                   <Link href="/college-partners" className="">
-                    {t("collegePartners")}
+                    {t("classyConnect")}
                   </Link>
                 </li>
                 <li>

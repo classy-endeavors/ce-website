@@ -19,7 +19,7 @@ export function buildLlmsTxt(): string {
     `- [Software security](${absoluteUrl("/services/software-security")}): Application and infrastructure protection`,
     `- [UI and UX design](${absoluteUrl("/services/ui-ux")}): Product interface and user-flow design`,
     `- [Support and maintenance](${absoluteUrl("/services/support-and-maintenance")}): Care of software after launch`,
-    `- [Classy Connect](${absoluteUrl("/college-partners")}): College students book a session to ask about technology and the future`,
+    `- [College Partners](${absoluteUrl("/college-partners")}): College students book a session to ask about technology and the future`,
     "",
     "## Optional",
     `- [Sitemap](${absoluteUrl("/sitemap.xml")}): XML list of public pages`,

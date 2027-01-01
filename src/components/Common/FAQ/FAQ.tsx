@@ -12,9 +12,10 @@ type FAQProps = {
   bannerTitle?: string;
   bannerDesc?:  string;
   bannerCTA?: string;
+  bannerHref?: string;
   faqs: FaqData[]
 }
-export default function FAQ({bannerTitle, bannerDesc, bannerCTA, faqs} : FAQProps) {
+export default function FAQ({bannerTitle, bannerDesc, bannerCTA, bannerHref, faqs} : FAQProps) {
   return (
     <Section>
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 md:gap-12 lg:gap-16">
@@ -45,7 +46,7 @@ export default function FAQ({bannerTitle, bannerDesc, bannerCTA, faqs} : FAQProp
             ))}
           </Accordion>
         </div>
-        <Banner title={bannerTitle || "Let's Design Something That Works"} description={bannerDesc || "Kickstart Your Next Project With a Free Custom Design — Share Your Idea and Let Our Expert Team Bring It to Life, Absolutely Free!"} buttonText={bannerCTA || "Contact Us"} />
+        <Banner title={bannerTitle || "Let's Design Something That Works"} description={bannerDesc || "Kickstart Your Next Project With a Free Custom Design — Share Your Idea and Let Our Expert Team Bring It to Life, Absolutely Free!"} buttonText={bannerCTA || "Contact Us"} buttonLink={bannerHref} />
       </div>
     </Section>
   );
