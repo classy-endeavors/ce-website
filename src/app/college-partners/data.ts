@@ -1,4 +1,4 @@
-import { FaqData, Step, Testimonial } from "@/types";
+import { FaqData, Step } from "@/types";
 
 export const sessionModes = [
   {
@@ -14,10 +14,26 @@ export const sessionModes = [
 ] as const;
 
 export const sessionDurations = [
-  { id: "1h", label: "1 hour" },
-  { id: "3h", label: "3 hours" },
-  { id: "5h", label: "5 hours" },
-  { id: "full_day", label: "Full day" },
+  {
+    id: "1h",
+    label: "1 hour",
+    agenda: "A focused conversation on the questions your students bring.",
+  },
+  {
+    id: "3h",
+    label: "3 hours",
+    agenda: "More time for follow-up questions across several topics.",
+  },
+  {
+    id: "5h",
+    label: "5 hours",
+    agenda: "A longer paid session for a deeper discussion with the team.",
+  },
+  {
+    id: "full_day",
+    label: "Full day",
+    agenda: "A paid full-day session, digital or on campus.",
+  },
 ] as const;
 
 export type SessionMode = (typeof sessionModes)[number]["id"];
@@ -27,6 +43,47 @@ export function sessionPrice(mode: string, duration: string): "free" | "paid" {
   if (mode === "digital" && (duration === "1h" || duration === "3h")) return "free";
   return "paid";
 }
+
+export const audiences = [
+  {
+    title: "College students",
+    description:
+      "Ask practitioners how teams use technology at work, and what is changing next.",
+  },
+  {
+    title: "Student clubs",
+    description:
+      "Book a session for a coding club, AI club, or department group.",
+  },
+  {
+    title: "Faculty",
+    description:
+      "Bring a batch together so students can ask questions beyond the lecture.",
+  },
+  {
+    title: "Placement cells",
+    description:
+      "Give final-year students a direct conversation about tools, portfolios, and careers.",
+  },
+] as const;
+
+export const sessionLogistics = [
+  {
+    title: "Digital sessions",
+    description:
+      "The session happens online. We confirm the meeting details on Discord after you book.",
+  },
+  {
+    title: "Physical sessions",
+    description:
+      "The team visits your campus. Every physical session is paid. Contact us for pricing.",
+  },
+  {
+    title: "After you book",
+    description:
+      "The team receives the booking on Discord and connects with your college there to confirm timing.",
+  },
+] as const;
 
 export const collegePartnerSteps: Step[] = [
   {
@@ -57,9 +114,9 @@ export const collegePartnerSteps: Step[] = [
 
 export const collegePartnerFaqs: FaqData[] = [
   {
-    question: "What is Classy Connect?",
+    question: "What is College Partners?",
     answer:
-      "Classy Connect is where college students ask the Classy Endeavors team about technology and the future. Colleges, clubs, and faculty can book a session for their students.",
+      "College Partners is a booked session where college students ask the Classy Endeavors team about technology and the future. Colleges, clubs, and faculty can book a session for their students.",
   },
   {
     question: "Which sessions are free?",
@@ -70,6 +127,11 @@ export const collegePartnerFaqs: FaqData[] = [
     question: "What is the difference between digital and physical?",
     answer:
       "Digital sessions happen online. Physical sessions happen on your campus. Both are offered for 1 hour, 3 hours, 5 hours, or a full day.",
+  },
+  {
+    question: "What happens in each session length?",
+    answer:
+      "A 1-hour session is a focused conversation on the questions students bring. A 3-hour session leaves more time for follow-up across several topics. A 5-hour or full-day session is a longer paid discussion with the team.",
   },
   {
     question: "How do we connect on Discord?",
@@ -86,33 +148,10 @@ export const collegePartnerFaqs: FaqData[] = [
     answer:
       "Technology and where it is heading: AI at work, how teams build software, cloud, portfolios, and careers. We shape the conversation around the questions your students bring.",
   },
-];
-
-/**
- * TODO: Replace placeholder testimonials with real quotes from partner colleges
- * once affiliations are live. Keep author/position accurate; do not invent claims.
- */
-export const collegePartnerTestimonials: Testimonial[] = [
   {
-    rating: 5,
-    // TODO: Replace with verified college partner testimonial
-    text: "TODO: Placeholder — Our students finally saw how industry teams actually ship software. The session bridged years of syllabus lag in a single afternoon.",
-    author: "TODO: Partner name",
-    position: "TODO: Role, College name",
-  },
-  {
-    rating: 5,
-    // TODO: Replace with verified college partner testimonial
-    text: "TODO: Placeholder — The Git and portfolio workshops gave our final-year batch confidence before placement drives. Practical, clear, and immediately useful.",
-    author: "TODO: Partner name",
-    position: "TODO: Role, College name",
-  },
-  {
-    rating: 5,
-    // TODO: Replace with verified college partner testimonial
-    text: "TODO: Placeholder — Hosting Classy Endeavors webinars helped us modernize career readiness without rewriting an entire curriculum overnight.",
-    author: "TODO: Partner name",
-    position: "TODO: Role, College name",
+    question: "What should we prepare?",
+    answer:
+      "Share roughly how many students will join and the questions they care about. For a digital session, we confirm the meeting details on Discord. For a physical session, we confirm the campus visit and pricing before the date.",
   },
 ];
 
@@ -120,69 +159,46 @@ export const sampleTopics = [
   {
     title: "AI tools at work",
     description:
-      "How practitioners use AI assistants, prompt workflows, and evaluation habits on real projects—beyond classroom demos.",
+      "How practitioners use AI assistants, prompt workflows, and evaluation habits on real projects.",
+    questions: [
+      "How do teams actually use AI assistants on a project?",
+      "What should students practice before using AI at work?",
+    ],
   },
   {
     title: "Git and team workflows",
     description:
-      "Branching, pull requests, code review etiquette, and collaboration patterns used by shipping product teams.",
+      "Branching, pull requests, code review, and collaboration patterns used by shipping product teams.",
+    questions: [
+      "How does a pull request work on a real team?",
+      "What does a useful code review look like?",
+    ],
   },
   {
     title: "Portfolio building",
     description:
       "What hiring managers look for: project storytelling, README quality, demos, and evidence of ownership.",
+    questions: [
+      "What makes a student project worth showing?",
+      "How should a README explain the work?",
+    ],
   },
   {
     title: "Cloud basics",
     description:
-      "Foundational cloud concepts, deployment mental models, and how apps actually run in production environments.",
+      "Foundational cloud concepts, deployment mental models, and how apps run in production.",
+    questions: [
+      "What happens after code leaves a laptop?",
+      "Why do teams deploy to the cloud?",
+    ],
   },
   {
     title: "Career readiness",
     description:
       "Interview signals, resume framing for tech roles, and how to translate academic projects into industry language.",
-  },
-];
-
-export const offerings = [
-  {
-    title: "Webinars",
-    description:
-      "Live virtual sessions that scale across departments. Ideal for awareness topics, guest talks, and campus-wide reach.",
-    image: "/images/college-partners/speaker-presentation.jpg",
-    alt: "Speaker presenting to a seated audience at a professional seminar",
-  },
-  {
-    title: "Seminars",
-    description:
-      "Focused talks with structured Q&A. Great for connecting syllabus units to how industry solves the same problems today.",
-    image: "/images/college-partners/workshop-session.jpg",
-    alt: "Professionals collaborating around a table during a workshop session",
-  },
-  {
-    title: "Workshops",
-    description:
-      "Hands-on labs where students practice tools and workflows used on the job—Git, AI tooling, cloud basics, and more.",
-    image: "/images/college-partners/coding-collaboration.jpg",
-    alt: "Students collaborating on laptops during a coding session",
-  },
-];
-
-export const syllabusVsIndustry = [
-  {
-    syllabus: "Theory-heavy lectures with limited tooling exposure",
-    industry: "Daily use of modern AI, cloud, and collaboration tools",
-  },
-  {
-    syllabus: "Solo assignments and textbook exercises",
-    industry: "Team workflows, code review, and shared ownership",
-  },
-  {
-    syllabus: "Outdated stacks and exam-oriented prep",
-    industry: "Shipping products with current frameworks and practices",
-  },
-  {
-    syllabus: "Little guidance on portfolios or hiring signals",
-    industry: "Demonstrable projects and clear career storytelling",
+    questions: [
+      "How do I talk about a college project in an interview?",
+      "What do hiring teams look for besides marks?",
+    ],
   },
 ];

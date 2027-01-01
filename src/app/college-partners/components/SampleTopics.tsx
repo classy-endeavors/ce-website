@@ -1,6 +1,6 @@
 "use client";
 
-import { motion } from "framer-motion";
+import { motion, useReducedMotion } from "framer-motion";
 import {
   Bot,
   GitBranch,
@@ -22,10 +22,15 @@ const topicIcons: LucideIcon[] = [
 ];
 
 export default function SampleTopics() {
+  const reduceMotion = useReducedMotion();
+
   return (
     <Section id="sample-topics" aria-labelledby="topics-heading">
       <div id="topics-heading">
-        <SectionTitle title="Sample Topics" className="mb-4 max-w-md" />
+        <SectionTitle
+          title="What can students ask?"
+          className="mb-4 max-w-xl"
+        />
       </div>
       <p className="mb-10 max-w-2xl text-muted-foreground">
         Students can ask about technology and the future. These are starting
@@ -38,11 +43,14 @@ export default function SampleTopics() {
           return (
             <motion.li
               key={topic.title}
-              initial={{ opacity: 0, y: 16 }}
+              initial={reduceMotion ? false : { opacity: 0, y: 16 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
-              transition={{ duration: 0.4, delay: index * 0.06 }}
-              className="p-1"
+              transition={{
+                duration: 0.4,
+                delay: reduceMotion ? 0 : index * 0.06,
+              }}
+              className="rounded-lg border border-transparent p-4 transition-colors hover:border-border hover:bg-muted/30"
             >
               <div className="mb-4 flex h-12 w-12 items-center justify-center rounded-md bg-primary/30">
                 <Icon className="h-6 w-6 text-primary" aria-hidden="true" />
@@ -50,9 +58,16 @@ export default function SampleTopics() {
               <h3 className="mb-2 font-semibold text-foreground">
                 {topic.title}
               </h3>
-              <p className="text-sm leading-relaxed text-muted-foreground">
+              <p className="mb-4 text-sm leading-relaxed text-muted-foreground">
                 {topic.description}
               </p>
+              <ul className="space-y-2 text-sm text-foreground">
+                {topic.questions.map((question) => (
+                  <li key={question} className="border-l-2 border-primary/50 pl-3">
+                    {question}
+                  </li>
+                ))}
+              </ul>
             </motion.li>
           );
         })}
